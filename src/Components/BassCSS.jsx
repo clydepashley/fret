@@ -38,7 +38,11 @@ export default ({ note }) => {
         <path fill="#591929" fillRule="evenodd" d="M47 41.8a3.5 3.5 0 0 1 3.56 3.43l.82 47a3.5 3.5 0 1 1-7 .12l-.82-47A3.49 3.49 0 0 1 47 41.8z" />
         <path fill="#aa99a5" fillRule="evenodd" d="M165.82 59l.36 19h178l-.33-19z" />
         <path fill="#eea28e" stroke="#724a40" strokeMiterlimit="10" d="M326.91 59.35v18.99M343.87 59.35v18.99M310.78 59.35v18.99M295.73 59.35v18.99M281.44 59.35v18.99M268.23 59.35v18.99M255.79 59.35v18.99M243.61 59.35v18.99M232.59 59.35v18.99M222.15 59.35v18.99M212.01 59.35v18.99M202.48 59.35v18.99M193.88 59.35v18.99M185.74 59.35v18.99M177.75 59.35v18.99" />
-        <path fill="#eea28e" stroke="#000" strokeMiterlimit="10" d="M47.5 76.98h296.67M47.5 61.99h296.67M47.5 66.99h296.67M47.5 71.99h296.67" />
+        {/* Low strings (top) are drawn thicker than high strings (bottom). */}
+        <path stroke="#000" strokeWidth="2" d="M47.5 61.99h296.67" />
+        <path stroke="#000" strokeWidth="1.55" d="M47.5 66.99h296.67" />
+        <path stroke="#000" strokeWidth="1.1" d="M47.5 71.99h296.67" />
+        <path stroke="#000" strokeWidth="0.7" d="M47.5 76.98h296.67" />
         <circle cx="274.61" cy="69.49" r=".99" fill="#fff" />
         <circle cx="302.94" cy="69.49" r=".99" fill="#fff" />
         <circle cx="249.14" cy="69.49" r=".99" fill="#fff" />

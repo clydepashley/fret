@@ -7,6 +7,8 @@ const fretXs = [
   212.01, 202.48, 193.88, 185.74, 177.75, 170.2, 163.1, 156.4, 150.1,
 ]
 const stringYs = [56.5, 61.5, 66.5, 71.5, 76.5, 81.5]
+// Low strings (top) are drawn thicker than high strings (bottom).
+const stringWidths = [1.9, 1.55, 1.2, 0.85, 0.65, 0.45]
 
 export default () => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 389.99 138.97">
@@ -44,11 +46,9 @@ export default () => (
       ))}
       <circle cx="198.57" cy="59" r=".99" fill="#fff" />
       <circle cx="198.57" cy="79" r=".99" fill="#fff" />
-      <path
-        stroke="#000"
-        strokeMiterlimit="10"
-        d={stringYs.map(y => `M42 ${y}h302.17`).join('')}
-      />
+      {stringYs.map((y, i) => (
+        <path key={y} stroke="#000" strokeWidth={stringWidths[i]} d={`M42 ${y}h302.17`} />
+      ))}
     </g>
   </svg>
 )
