@@ -4,6 +4,8 @@ import styled from 'styled-components'
 import Hand from './HandCSS'
 import Body from './BodyCSS'
 import Bass from './BassCSS'
+import Guitar from './GuitarCSS'
+import { FRETS, instruments } from '../Instruments'
 import RightArm from './RightArmCSS'
 
 const animTime = '600ms'
@@ -14,8 +16,8 @@ const StyledHand = styled.div`
   overflow: visible;
   height: auto;
   width: 5.5%;
-  right: ${props => props.focus ? noteTranslations[props.note].right : '33.5%'};
-  top: ${props => props.focus ? noteTranslations[props.note].top : '72%'};
+  right: ${props => props.focus ? props.position.right : '33.5%'};
+  top: ${props => props.focus ? props.position.top : '72%'};
   transition: top ${animTime} ease-in-out, right ${animTime} ease-in-out, transform ${animTime} ease-in-out;;
   transform: ${props => props.focus ? `scale(2.5,2.5)` : 'rotate(-7deg) translate(0, -27%)'};
 `
@@ -75,10 +77,15 @@ const StyledContainer = styled.div`
 
 // <TemplateCharacter/>
 
-export default ({ note }) => {
-  let focus = note !== null
-  //focus = true
-  console.log('note', note)
+export default ({ note, instrument = instruments.bass }) => {
+  const focus = note !== null
+  const position = focus
+    ? {
+        right: fretRights[note % FRETS],
+        top: instrument.stringTops[Math.floor(note / FRETS)],
+      }
+    : null
+  const Instrument = instrument.id === 'guitar' ? Guitar : Bass
 
   return (
     <div className="handle">
@@ -90,12 +97,12 @@ export default ({ note }) => {
           <LeftArm />
         </StyledLeftArm> */}
         <StyledBass focus={focus}>
-          <Bass />
+          <Instrument />
         </StyledBass>
         <StyledRightArm focus={focus}>
           <RightArm />
         </StyledRightArm>
-        <StyledHand focus={focus} note={note}>
+        <StyledHand focus={focus} position={position}>
           <Hand />
         </StyledHand>
       </StyledContainer>
@@ -103,56 +110,8 @@ export default ({ note }) => {
   )
 }
 
-const noteTranslations = [
-  { right: '18.5%', top: '84%' },
-  { right: '27.5%', top: '84%' },
-  { right: '35.5%', top: '84%' },
-  { right: '44%', top: '84%' },
-  { right: '51%', top: '84%' },
-  { right: '58%', top: '84%' },
-  { right: '64.5%', top: '84%' },
-  { right: '71%', top: '84%' },
-  { right: '76.5%', top: '84%' },
-  { right: '82%', top: '84%' },
-  { right: '87%', top: '84%' },
-  { right: '92%', top: '84%' },
-
-  { right: '18.5%', top: '89%' },
-  { right: '27.5%', top: '89%' },
-  { right: '35.5%', top: '89%' },
-  { right: '44%', top: '89%' },
-  { right: '51%', top: '89%' },
-  { right: '58%', top: '89%' },
-  { right: '64.5%', top: '89%' },
-  { right: '71%', top: '89%' },
-  { right: '76.5%', top: '89%' },
-  { right: '82%', top: '89%' },
-  { right: '87%', top: '89%' },
-  { right: '92%', top: '89%' },
-
-  { right: '18.5%', top: '96%' },
-  { right: '27.5%', top: '96%' },
-  { right: '35.5%', top: '96%' },
-  { right: '44%', top: '96%' },
-  { right: '51%', top: '96%' },
-  { right: '58%', top: '96%' },
-  { right: '64.5%', top: '96%' },
-  { right: '71%', top: '96%' },
-  { right: '76.5%', top: '96%' },
-  { right: '82%', top: '96%' },
-  { right: '87%', top: '96%' },
-  { right: '92%', top: '96%' },
-
-  { right: '18.5%', top: '102%' },
-  { right: '27.5%', top: '102%' },
-  { right: '35.5%', top: '102%' },
-  { right: '44%', top: '102%' },
-  { right: '51%', top: '102%' },
-  { right: '58%', top: '102%' },
-  { right: '64.5%', top: '102%' },
-  { right: '71%', top: '102%' },
-  { right: '76.5%', top: '102%' },
-  { right: '82%', top: '102%' },
-  { right: '87%', top: '102%' },
-  { right: '92%', top: '102%' },
+// Hand position for frets 1 to 12 when zoomed in on the neck.
+const fretRights = [
+  '18.5%', '27.5%', '35.5%', '44%', '51%', '58%',
+  '64.5%', '71%', '76.5%', '82%', '87%', '92%',
 ]

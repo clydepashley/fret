@@ -11,6 +11,6 @@ export const getRandomInt = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-export const getRandomNote = () => {
-  return getRandomInt(0, 47)
+export const getRandomNote = (noteCount = 48) => {
+  return getRandomInt(0, noteCount - 1)
 }
