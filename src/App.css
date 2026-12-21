@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css?family=Bungee');
+/* Clef glyphs only (treble and bass). */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E%F0%9D%84%A2');
 
 body {
   background-color:papayawhip;
