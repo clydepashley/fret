@@ -13,8 +13,8 @@ const BOARD_W = FRETS * CELL_W
 
 const Svg = styled.svg`
   display: block;
-  width: 94vw;
-  margin: 2vw auto;
+  width: calc(var(--u) * 94);
+  margin: calc(var(--u) * 2) auto;
   touch-action: manipulation;
 `
 

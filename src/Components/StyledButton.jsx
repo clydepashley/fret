@@ -4,16 +4,17 @@ import styled from 'styled-components'
 const StyledBtn = styled.button`
   display: block;
   font-family: 'Bungee',cursive;
-  font-size: 32px;
-  font-size: 9vw;
+  font-size: calc(var(--u) * 9);
   color: white;
   appearance: none;
-  border-radius: 100vw;
+  border-radius: calc(var(--u) * 100);
   background-color: #80d19e;
   border: none;
-  margin: -23% auto 0;
-  padding: 1vw 11vw;
-  z-index: 2;
+  /* Pulled up over the character in the stacked layout. */
+  margin: var(--start-pull, 0px) auto 0;
+  padding: calc(var(--u) * 1) calc(var(--u) * 11);
+  position: relative;
+  cursor: pointer;
 `
 
 export const StyledButton = ({ title, onClick }) => (

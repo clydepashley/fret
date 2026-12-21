@@ -5,17 +5,17 @@ import { Staff } from './Staff'
 const Row = styled.div`
   display: flex;
   justify-content: center;
-  padding: 2vw 0;
+  padding: calc(var(--u) * 2) 0;
 `
 
 const Card = styled.button`
   appearance: none;
   border: none;
-  border-radius: 3vw;
+  border-radius: calc(var(--u) * 3);
   background-color: #fff8ec;
-  margin: 0 1vw;
+  margin: 0 calc(var(--u) * 1);
   padding: 0;
-  width: 22vw;
+  width: calc(var(--u) * 22);
   cursor: pointer;
   line-height: 0;
 

@@ -19,47 +19,101 @@ import { representations, isRepresentation, answerPrompts } from '../Modes'
 import { getRandomNote } from '../Utils'
 import config from '../Config.json'
 
+// Every size in the game is a multiple of --u, chosen by the screen's shape:
+// - Tall (phones held upright): 1% of the width, so the game fills the screen
+//   edge to edge as originally designed. Larger tall screens also shrink to
+//   fit the height, but never below phone size.
+// - Squarish: same stacked layout (100 units wide, up to ~185 tall), sized to
+//   fit both the width and the height.
+// - Wide: question and answer side by side (200 units wide, up to ~96 tall),
+//   sized to fit both the width and the height.
+const TALL = '(max-aspect-ratio: 3/4)'
+const WIDE = '(min-aspect-ratio: 6/5)'
+
 const Container = styled.div`
+  /* Prefer the height that excludes mobile browser bars, where supported. */
+  --vh: 1vh;
+  @supports (height: 1dvh) {
+    --vh: 1dvh;
+  }
+  --u: min(1vw, var(--vh) * 0.54, 10px);
+  --start-pull: calc(var(--u) * -23);
+  display: flex;
+  justify-content: center;
+
+  @media ${TALL} {
+    --u: min(1vw, max(var(--vh) * 0.54, 5px), 10px);
+  }
+
+  @media ${WIDE} {
+    --u: min(0.5vw, var(--vh) * 1.04, 10px);
+    --start-pull: 0px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: center;
+  }
+`
+
+const Layout = styled.div`
+  width: calc(var(--u) * 100);
+
+  @media ${WIDE} {
+    display: flex;
+    align-items: center;
+    width: calc(var(--u) * 200);
+  }
+`
+
+// Clips the zoomed-in instrument so it cannot spill into the answer pane.
+const QuestionPane = styled.div`
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 100);
   overflow: hidden;
 `
+
+const AnswerPane = styled.div`
+  position: relative;
+  flex: none;
+  width: calc(var(--u) * 100);
+`
+
 const Title = styled.p`
   position: absolute;
+  top: 0;
   font-family: 'Bungee', cursive;
-  font-size:52px;
-  font-size: 10vw;
+  font-size: calc(var(--u) * 10);
   color: #8e8e93;
   width: 100%;
   text-align: center;
-  margin-bottom: 0;
+  margin: calc(var(--u) * 10) 0 0;
 `
 
 const InfoText = styled.p`
   font-family: 'Bungee', cursive;
-  font-size:42px;
-  font-size: 7vw;
+  font-size: calc(var(--u) * 7);
   color: #8e8e93;
   text-align: center;
-  margin: 3vw 0;
+  margin: calc(var(--u) * 3) 0;
 `
 
 // Question shown in place of the character when the question is not a
 // fretboard position. The top margin clears the absolutely placed title.
 const StaffPrompt = styled.div`
-  width: 30vw;
-  margin: 38vw auto 2vw;
+  width: calc(var(--u) * 30);
+  margin: calc(var(--u) * 38) auto calc(var(--u) * 2);
   background-color: #fff8ec;
-  border-radius: 4vw;
+  border-radius: calc(var(--u) * 4);
   line-height: 0;
 `
 
 const NamePrompt = styled.p`
   font-family: 'Bungee', cursive;
-  font-size: 120px;
-  font-size: 30vw;
+  font-size: calc(var(--u) * 30);
   line-height: 1;
   color: #e88885;
   text-align: center;
-  margin: 40vw 0 4vw;
+  margin: calc(var(--u) * 40) 0 calc(var(--u) * 4);
 `
 
 const STORAGE_KEYS = {
@@ -285,13 +339,18 @@ export default class FredboardScreen extends Component {
 
     return (
       <Container>
-        {title}
-        {this.renderQuestion()}
-        {gameInfo}
-        {startButton}
-        {settings}
-        {finalScoreText}
-        
+        <Layout>
+          <QuestionPane>
+            {title}
+            {this.renderQuestion()}
+          </QuestionPane>
+          <AnswerPane>
+            {gameInfo}
+            {startButton}
+            {settings}
+            {finalScoreText}
+          </AnswerPane>
+        </Layout>
       </Container>
     )
   }

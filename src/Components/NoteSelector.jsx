@@ -3,8 +3,7 @@ import styled from 'styled-components'
 import { NoteButton } from './NoteButton'
 
 const StyledContainer = styled.div`
-  padding:20px;
-  z-index: 1;
+  padding: calc(var(--u) * 5);
 `
 
 // Only need base note number, as it repeats every 12

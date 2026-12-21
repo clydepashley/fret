@@ -69,9 +69,9 @@ const StyledRightArm = styled.div`
 // `
 
 const StyledContainer = styled.div`
-  height:50vw;
+  height:calc(var(--u) * 50);
   position:relative;
-  margin: 20vw auto 20vw;
+  margin: calc(var(--u) * 20) auto calc(var(--u) * 20);
   z-index: -1;
 `
 

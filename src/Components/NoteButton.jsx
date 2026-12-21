@@ -3,16 +3,18 @@ import styled from 'styled-components'
 
 const StyledButton = styled.button`
   font-family: 'Bungee',cursive;
-  font-size: 20px;
+  font-size: calc(var(--u) * 5.3);
   color: darkred;
   margin-bottom: 0;
   appearance: none;
-  border-radius: 15px;
+  border-radius: calc(var(--u) * 4);
   background-color: burlywood;
   border: none;
-  margin: 10px;
-  width: 60px;
-  height: 44px;
+  margin: calc(var(--u) * 2.6);
+  padding: 0;
+  cursor: pointer;
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 11.7);
   z-index: 1;
 
   :hover {

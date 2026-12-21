@@ -2,16 +2,15 @@ import React from 'react'
 import styled from 'styled-components'
 
 const Group = styled.div`
-  margin: 3vw 0 0;
+  margin: calc(var(--u) * 3) 0 0;
   text-align: center;
 `
 
 const Caption = styled.p`
   font-family: 'Bungee', cursive;
-  font-size: 12px;
-  font-size: 2.8vw;
+  font-size: calc(var(--u) * 2.8);
   color: #b0b0b5;
-  margin: 0 0 1vw;
+  margin: 0 0 calc(var(--u) * 1);
 `
 
 const Row = styled.div`
@@ -21,17 +20,16 @@ const Row = styled.div`
 
 const Option = styled.button`
   font-family: 'Bungee', cursive;
-  font-size: 16px;
-  font-size: 3.8vw;
+  font-size: calc(var(--u) * 3.8);
   appearance: none;
   border: none;
-  border-radius: 100vw;
-  margin: 0 1vw;
-  padding: 1vw 4vw;
+  border-radius: calc(var(--u) * 100);
+  margin: 0 calc(var(--u) * 1);
+  padding: calc(var(--u) * 1) calc(var(--u) * 4);
   cursor: pointer;
   color: ${props => (props.selected ? 'white' : '#8e8e93')};
   background-color: ${props => (props.selected ? '#e88885' : 'transparent')};
-  box-shadow: ${props => (props.selected ? 'none' : 'inset 0 0 0 0.4vw #c9c9cd')};
+  box-shadow: ${props => (props.selected ? 'none' : 'inset 0 0 0 calc(var(--u) * 0.4) #c9c9cd')};
 `
 
 export const OptionSelector = ({ caption, options, selectedId, onSelect }) => (
